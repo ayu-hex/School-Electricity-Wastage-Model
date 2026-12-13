@@ -1,21 +1,29 @@
-# Security Policy
+Security Policy
 
-## Supported Versions
+Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+This project is currently maintained as a single active version. Security updates and fixes will be applied to the latest version when necessary.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Version| Supported
+Latest version (main branch)| :white_check_mark:
+Older versions| :x:
 
-## Reporting a Vulnerability
+Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you discover a security vulnerability or issue related to this project, please report it responsibly.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+You can:
+
+- Contact the repository owner through GitHub.
+- Use GitHub's Private Vulnerability Reporting feature if it is enabled for this repository.
+
+Please avoid publicly sharing sensitive vulnerability details before the issue has been reviewed.
+
+Response Process
+
+- Reports will be reviewed as soon as reasonably possible.
+- An acknowledgement will generally be provided within 7 days.
+- Further updates will be shared as the issue is investigated.
+- Confirmed issues may be addressed through code updates or other appropriate fixes.
+
+Thank you for helping improve the security and reliability of this project.
