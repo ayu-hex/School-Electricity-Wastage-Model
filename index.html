@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Electricity Wastage Model</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--red:#e43d49;--red2:#ff6570;--white:#f5f5f5;--muted:#aaa;--line:#303030}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:13px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:900;letter-spacing:.1em;font-size:13px}.brand span{color:var(--red)}
+nav{display:flex;gap:17px;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:12px;color:#ccc;font-weight:700}nav a:hover{color:var(--red2)}
+.wrap{max-width:1120px;margin:auto;padding-left:22px;padding-right:22px}
+.hero{padding-top:86px;padding-bottom:75px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.kicker{color:var(--red2);font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(39px,6vw,70px);line-height:1.04;letter-spacing:-.045em;margin:15px 0}
+h1 span,.red{color:var(--red)}
+.lead{font-size:18px;color:#c6c6c6;max-width:690px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:11px 17px;border-radius:7px;background:var(--red);font-weight:800;font-size:13px}.btn.alt{background:transparent;border:1px solid #555}
+.hero-card{padding:26px;border:1px solid #56272c;border-radius:17px;background:linear-gradient(145deg,#251013,#121212);box-shadow:0 24px 65px #0009}
+.hero-card .number{font-size:58px;line-height:1;color:var(--red);font-weight:950}.hero-card h3{margin:10px 0 3px}.hero-card p{margin:0;color:#bbb;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:23px}.metric{padding:12px;background:#ffffff09;border:1px solid #ffffff12;border-radius:8px}.metric b{display:block}.metric small{color:#aaa;font-size:10px}
+section{padding:64px 0;border-top:1px solid #222;scroll-margin-top:70px}
+.section-head{max-width:720px;margin-bottom:28px}.section-head h2{font-size:clamp(27px,4vw,39px);line-height:1.15;margin:8px 0 10px}.section-head p{color:#aaa;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:21px}
+.card .icon{width:37px;height:37px;display:grid;place-items:center;border-radius:9px;background:#3a171b;color:var(--red2);font-weight:900;margin-bottom:13px}
+.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:#aaa;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.feature{background:linear-gradient(135deg,#1b1b1b,#111);border:1px solid var(--line);padding:24px;border-radius:13px}
+.feature h3{margin:0 0 8px}.feature p{color:#aaa;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:20px 16px}
+.step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--red);font-size:23px;font-weight:900;margin-bottom:12px}
+.step h3{font-size:15px;margin:0 0 6px}.step p{font-size:13px;color:#aaa;margin:0}
+.formula{background:#120e0f;border:1px solid #54262b;border-radius:13px;padding:25px;text-align:center;margin-top:18px}
+.equation{font-size:clamp(22px,4vw,34px);font-weight:850;letter-spacing:.02em;color:#fff;margin:8px 0}
+.formula p{color:#aaa;font-size:13px;margin:5px auto;max-width:720px}
+.pill{display:inline-block;border:1px solid #633037;color:#ff9299;padding:4px 9px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+ul.clean{padding-left:19px;color:#bbb}ul.clean li{margin:8px 0}
+.callout{border-left:3px solid var(--red);background:#191113;padding:17px 20px;color:#c9c9c9;border-radius:0 9px 9px 0;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:30px 22px;color:#888;text-align:center;font-size:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:58px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.nav{align-items:flex-start;flex-direction:column}nav{justify-content:flex-start;gap:12px}}
+@media(max-width:520px){.grid,.split,.steps{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.hero{padding-bottom:48px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="#top">SCHOOL <span>ENERGY</span> MODEL</a>
+<nav><a href="#intro">INTRODUCTION</a><a href="#concept">CONCEPT</a><a href="#working">HOW IT WORKS</a><a href="#math">MATHEMATICS</a><a href="#benefits">BENEFITS</a><a href="#conclusion">CONCLUSION</a></nav></div></header>
+<main id="top">
+<div class="wrap hero">
+<div><div class="kicker">Project presentation · Energy awareness</div>
+<h1>School Electricity <span>Wastage Model</span></h1>
+<p class="lead">A data-driven project that studies how electricity is used in classrooms, estimates avoidable wastage, and helps schools understand where energy and money may be saved.</p>
+<div class="actions"><a class="btn" href="#concept">Explore the project</a><a class="btn alt" href="#working">See how it works</a></div></div>
+<aside class="hero-card"><div class="number">01</div><h3>Observe. Analyse. Improve.</h3><p>The model turns classroom observations into understandable energy estimates and practical insights.</p>
+<div class="metrics"><div class="metric"><b>INPUT</b><small>Audit observations</small></div><div class="metric"><b>MODEL</b><small>Mathematical analysis</small></div><div class="metric"><b>OUTPUT</b><small>Energy & cost insights</small></div></div></aside>
+</div>
+
+<section id="intro"><div class="wrap"><div class="section-head"><div class="kicker">01 / Introduction</div><h2>Why does this project matter?</h2><p>Electricity is essential in schools, but it can be wasted when lights, fans, projectors or other appliances remain switched on when they are not needed.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">!</div><h3>The everyday problem</h3><p>In busy school environments, appliances may be left running in empty classrooms or used longer than necessary.</p></article>
+<article class="card"><div class="icon">↗</div><h3>The hidden impact</h3><p>Small amounts of unnecessary use can add up across many classrooms and working days, increasing electricity consumption and bills.</p></article>
+<article class="card"><div class="icon">✓</div><h3>The project goal</h3><p>Use observations and calculations to estimate possible wastage and show how better energy habits can reduce it.</p></article>
+</div></div></section>
+
+<section id="concept"><div class="wrap"><div class="section-head"><div class="kicker">02 / Project concept</div><h2>Turning classroom observations into useful information</h2><p>The central idea is to connect the conditions in a classroom—such as temperature, appliance use and unoccupied time—with estimated electricity consumption.</p></div>
+<div class="split">
+<div class="feature"><span class="pill">Observation</span><h3>Record what happens</h3><p>Collect daily audit information such as temperature, how many appliances are operating, and how long a classroom is unoccupied while equipment is on.</p></div>
+<div class="feature"><span class="pill">Analysis</span><h3>Find patterns in the data</h3><p>Use the collected observations to study how energy use changes under different conditions, then estimate consumption for a typical classroom.</p></div>
+<div class="feature"><span class="pill">Prediction</span><h3>Estimate other conditions</h3><p>A mathematical model can estimate energy use at a selected temperature, including conditions not directly recorded during the audit.</p></div>
+<div class="feature"><span class="pill">Impact</span><h3>Understand the bigger picture</h3><p>Scale the classroom estimate to the school and translate energy into an approximate electricity cost and potential savings.</p></div>
+</div></div></section>
+
+<section id="working"><div class="wrap"><div class="section-head"><div class="kicker">03 / How it works</div><h2>A simple four-stage process</h2><p>The project follows a clear path from real-world observations to results that can support better decisions.</p></div>
+<div class="steps">
+<div class="step"><h3>Enter school details</h3><p>Set the number of classrooms, electricity tariff, working days and appliance information.</p></div>
+<div class="step"><h3>Record audit data</h3><p>Enter daily temperatures and observations about appliances in use and unnecessary operating time.</p></div>
+<div class="step"><h3>Analyse and predict</h3><p>Fit a quadratic relationship to the observations and estimate energy use for the selected temperature.</p></div>
+<div class="step"><h3>Review the results</h3><p>Estimate school-wide energy, possible wastage, monthly cost and potential savings; view the trend in a graph or report.</p></div>
+</div>
+<div class="callout"><strong class="red">Important:</strong> The model provides estimates based on the information entered. Its accuracy depends on the quality and representativeness of the classroom audit data.</div>
+</div></section>
+
+<section id="math"><div class="wrap"><div class="section-head"><div class="kicker">04 / Mathematical approach</div><h2>How does the model understand the pattern?</h2><p>The project uses a quadratic equation to represent the relationship between temperature and estimated energy use per classroom.</p></div>
+<div class="formula"><span class="pill">Quadratic model</span><div class="equation">y = aT² + bT + c</div><p><strong>T</strong> represents temperature. <strong>y</strong> represents estimated daily energy consumption per classroom. The values <strong>a, b, and c</strong> are calculated from the audit observations.</p></div>
+<div class="split" style="margin-top:16px">
+<div class="feature"><h3>What is Cramer's Rule doing?</h3><p>The observed data is used to form a system of equations. Cramer's Rule solves that system to calculate the coefficients a, b and c for the quadratic model.</p></div>
+<div class="feature"><h3>Why use a quadratic equation?</h3><p>It can represent a curved trend rather than assuming energy use changes by the same amount for every degree of temperature change. The model then estimates values between or near the observed conditions.</p></div>
+</div>
+<div class="callout">The calculation is performed for one classroom first. That estimate is then multiplied by the number of classrooms to obtain a school-wide estimate. This keeps the classroom model and school total connected.</div>
+</div></section>
+
+<section id="benefits"><div class="wrap"><div class="section-head"><div class="kicker">05 / Benefits and impact</div><h2>What can the project help a school achieve?</h2><p>It is designed to make energy use easier to understand and encourage practical, responsible electricity habits.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">⌕</div><h3>Identify possible wastage</h3><p>Highlight situations where appliances may be operating unnecessarily, such as in unoccupied classrooms.</p></article>
+<article class="card"><div class="icon">₹</div><h3>Understand financial impact</h3><p>Convert estimated wasted units into an approximate cost using the school's electricity tariff.</p></article>
+<article class="card"><div class="icon">▥</div><h3>Make informed decisions</h3><p>Use graphs and reports to make energy patterns easier to explain and discuss.</p></article>
+<article class="card"><div class="icon">↘</div><h3>Encourage energy saving</h3><p>Show how switching off unused appliances and improving monitoring can reduce avoidable consumption.</p></article>
+<article class="card"><div class="icon">◎</div><h3>Support awareness</h3><p>Help students and staff understand that everyday actions can contribute to responsible energy use.</p></article>
+<article class="card"><div class="icon">＋</div><h3>Adapt to different schools</h3><p>Editable school and appliance details allow the model to be adjusted for different classroom setups.</p></article>
+</div></div></section>
+
+<section id="conclusion"><div class="wrap"><div class="section-head"><div class="kicker">06 / Conclusion</div><h2>Small changes can make a meaningful difference.</h2><p>The School Electricity Wastage Model combines classroom auditing, mathematical modelling and cost estimation to turn everyday observations into useful information. It demonstrates how data can support smarter electricity use, reduce avoidable expenses and build awareness of energy conservation.</p></div>
+<div class="feature"><h3 class="red">The main message</h3><p>Electricity conservation begins with awareness. By observing how appliances are used, analysing the patterns and acting on the findings, a school can take practical steps towards more responsible energy consumption.</p></div>
+</div></section>
+</main>
+<footer> SCHOOL ELECTRICITY WASTAGE MODEL · PROJECT PRESENTATION <br>Educational project · Estimates depend on the audit data entered</footer>
+</body></html>
