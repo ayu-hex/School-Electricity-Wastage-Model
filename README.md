@@ -1,5 +1,7 @@
 ⚡ SCHOOL ELECTRICITY WASTAGE MODEL
 
+WEBSITE-https://ayu-hex.github.io/School-Electricity-Wastage-Model./
+
 A Data-Driven Approach to Predicting and Reducing Electricity Wastage in Schools
 
 1. Introduction
